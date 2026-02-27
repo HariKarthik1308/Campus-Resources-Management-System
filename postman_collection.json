@@ -1,0 +1,159 @@
+{
+    "info": {
+        "name": "Campus Resource Management API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create User",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Alice Student\",\n    \"email\": \"alice@example.com\",\n    \"phone\": \"9876543210\",\n    \"role\": \"STUDENT\",\n    \"status\": \"ACTIVE\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/users/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "users",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Users",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8000/api/users/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "users",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create Resource",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Computer Lab 1\",\n    \"type\": \"LAB\",\n    \"capacity\": 40,\n    \"status\": \"AVAILABLE\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/resources/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "resources",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create Booking",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"user\": 1,\n    \"resource\": 1,\n    \"booking_date\": \"2025-11-20\",\n    \"time_slot\": \"09:00-11:00\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8000/api/bookings/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "bookings",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Approve Booking",
+            "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8000/api/bookings/1/approve/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "bookings",
+                        "1",
+                        "approve",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Reject Booking",
+            "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8000/api/bookings/1/reject/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "api",
+                        "bookings",
+                        "1",
+                        "reject",
+                        ""
+                    ]
+                }
+            }
+        }
+    ]
+}
